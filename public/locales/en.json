@@ -1,6 +1,12 @@
 {
-  "i18n": {
-    "header": "Application supports i18n",
-    "footer": "You can select a different language from the dropdown menu."
+  "Bottombar": {
+    "Home": "Home",
+    "Shop": "Shop",
+    "Activation": "Activation",
+    "Invite": "Invite",
+    "Rating": "Rating"
+  },
+  "Home": {
+    "Settings": "Settings"
   }
 }

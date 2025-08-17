@@ -1,63 +1,56 @@
 'use client';
 
-import { Section, Cell, Image, List } from '@telegram-apps/telegram-ui';
-import { useTranslations } from 'next-intl';
+import Image from "next/image";
 
-import { Link } from '@/components/Link/Link';
-import { LocaleSwitcher } from '@/components/LocaleSwitcher/LocaleSwitcher';
+import { Section, Cell, List, Text, Avatar, Button } from '@telegram-apps/telegram-ui';
+import { useTranslations } from 'next-intl';
+import { initData } from '@telegram-apps/sdk-react';
+
 import { Page } from '@/components/Page';
 
-import tonSvg from './_assets/ton.svg';
+import "@/css/home.style.css"
+import { Link } from "@/components/Link/Link";
 
 export default function Home() {
-  const t = useTranslations('i18n');
+  const t = useTranslations('');
+
+  const user = initData.user();
+
 
   return (
     <Page back={false}>
-      <List>
-        <Section
-          header="Features"
-          footer="You can use these pages to learn more about features, provided by Telegram Mini Apps and other useful projects"
-        >
-          <Link href="/ton-connect">
-            <Cell
-              before={
-                <Image
-                  src={tonSvg.src}
-                  style={{ backgroundColor: '#007AFF' }}
-                  alt="TON Logo"
-                />
-              }
-              subtitle="Connect your TON wallet"
-            >
-              TON Connect
-            </Cell>
-          </Link>
-        </Section>
-        <Section
-          header="Application Launch Data"
-          footer="These pages help developer to learn more about current launch information"
-        >
-          <Link href="/init-data">
-            <Cell subtitle="User data, chat information, technical data">
-              Init Data
-            </Cell>
-          </Link>
-          <Link href="/launch-params">
-            <Cell subtitle="Platform identifier, Mini Apps version, etc.">
-              Launch Parameters
-            </Cell>
-          </Link>
-          <Link href="/theme-params">
-            <Cell subtitle="Telegram application palette information">
-              Theme Parameters
-            </Cell>
-          </Link>
-        </Section>
-        <Section header={t('header')} footer={t('footer')}>
-          <LocaleSwitcher />
-        </Section>
-      </List>
+      <div className='home-root'>
+        <List className='header'>
+          <Avatar src={user?.photo_url} size={28} className='header-avatar' />
+          <h1 className='header-text'>{user?.first_name}</h1>
+        </List>
+        <List className='settings'>
+          <div>
+            <Image src="/shapes/polygon-1.svg" alt="polygon" width={80} height={40} className="polygons" />
+            <p className="polygon-text-1">500</p>
+          </div>
+          <div>
+            <Image src="/shapes/polygon-2.svg" alt="polygon" width={80} height={40} className="polygons" />
+            <Link href="/pages/settings" className="polygon-text-2">Настройки</Link>
+          </div>
+        </List>
+        <List className="home-container">
+          <div className="image-container">
+            <div className='home-image'>
+              <Image src="/images/duck.svg" className='duck-image' alt="duck" width={100} height={100} />
+            </div>
+          </div>
+          <div className="news-container">
+            <div className="news-text-container">
+              <p>НОВОСТИ🔥</p>
+              <Button className="news-button">Читать</Button>
+            </div>
+            <div>
+              <Image src="/icons/bolt.svg" alt="bolt" width={80} height={80} />
+            </div>
+          </div>
+        </List>
+      </div>
     </Page>
   );
 }

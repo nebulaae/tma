@@ -1,6 +1,12 @@
 {
-  "i18n": {
-    "header": "Поддержка i18n",
-    "footer": "Вы можете выбрать другой язык в выпадающем меню."
+  "Bottombar": {
+    "Home": "Home",
+    "Shop": "Shop",
+    "Activation": "Activation",
+    "Invite": "Invite",
+    "Rating": "Rating"
+  },
+  "Home": {
+    "Settings": "Settings"
   }
 }
