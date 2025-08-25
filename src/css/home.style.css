@@ -9,13 +9,28 @@
 }
 
 .header {
+    position: relative;
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    gap: 0.5rem;
-    margin-top: 4px;
     background-color: transparent;
+    margin-left: 1rem;
+}
+
+.header .header-container {
+    margin-top: 0.5rem;
+}
+
+.avatar-container {
+    top: 0;
+    margin-left: 3.5rem;
+    padding-bottom: 1rem;
+    position: absolute;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
 }
 
 .header-avatar {
@@ -28,7 +43,7 @@
 .header-text {
     font-size: 15px;
     font-weight: 400;
-    margin-top: 1px;
+    margin-left: 0.5rem;
 }
 
 .settings {
@@ -36,6 +51,7 @@
     align-items: center;
     justify-content: space-between;
     width: 100%;
+    margin-top: -1.5rem;
 }
 
 .home-image {
@@ -60,9 +76,14 @@
     margin: 0 1rem 0 1rem;
     height: 100%;
     margin-bottom: 8rem;
+    margin-top: -2rem;
 }
 
 .image-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
     width: 100%;
     box-shadow: 0 6px 0.5rem 0.1rem rgba(212, 116, 5, 0.7);
     -webkit-box-shadow: 0 6px 0.5rem 0.1rem rgba(212, 116, 5, 0.7);
@@ -75,6 +96,16 @@
     border-right: none;
     border-top: none;
     border-radius: 0 0px 17px 17px;
+}
+
+.icons-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-left: -2rem;
+    margin-top: -10rem;
 }
 
 .news-container {
@@ -98,11 +129,13 @@
     background-color: rgba(212, 116, 5, 1);
     border: none;
     border-radius: 9999px;
+    color: white;
 }
 
 .polygons {
     width: 100%;
     height: 100%;
+    z-index: 10;
 }
 
 .settings div {
@@ -117,6 +150,7 @@
 
 .polygon-text-2 {
     position: absolute;
-    top: 1rem;
+    top: 2rem;
     right: 4px;
+    color: white !important;
 }

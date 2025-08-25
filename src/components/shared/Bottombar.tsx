@@ -8,6 +8,7 @@ import { List } from '@telegram-apps/telegram-ui';
 
 import { Link } from '@/components/Link/Link';
 import { Page } from '@/components/Page';
+import { motion } from "framer-motion";
 
 import "@/css/bottombar.style.css";
 
@@ -50,19 +51,20 @@ export const Bottombar = () => {
 
     return (
         <Page back={false}>
-            <List className="root">
+            <div className="root">
                 {items.map((item) => {
                     const textStyle = pathname === item.href ? 'text text-active' : 'text';
 
                     return (
-                        <Link href={item.href} key={item.id} className='card'>
-                            {item.icon}
-                            <p className={textStyle}>{item.name}</p>
-                        </Link>
-
+                        <motion.div whileTap={{ scale: 0.9 }} key={item.id}>
+                            <Link href={item.href} className='card'>
+                                {item.icon}
+                                <p className={textStyle}>{item.name}</p>
+                            </Link>
+                        </motion.div>
                     )
                 })}
-            </List>
+            </div>
         </Page>
     );
 }

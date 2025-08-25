@@ -9,7 +9,7 @@ import { Bottombar } from '@/components/shared/Bottombar';
 
 import '@telegram-apps/telegram-ui/dist/styles.css';
 import 'normalize.css/normalize.css';
-import './_assets/globals.css';
+import './globals.css'
 
 export const metadata: Metadata = {
   title: 'Your Application Title Goes Here',
